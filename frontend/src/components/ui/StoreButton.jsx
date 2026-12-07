@@ -1,10 +1,14 @@
-import React from "react";
 import { Box, Button, Typography } from "@mui/material";
-import themeColors from "../theme/theme.js"; 
+import { motion } from "motion/react";
+import themeColors from "../../theme/theme.js";
 
 export default function StoreButton({ icon, label, name, onClick }) {
   return (
     <Button
+      component={motion.button}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ duration: 0.2 }}
       onClick={onClick}
       sx={{
         background: `linear-gradient(180deg, ${themeColors.surfaceTop} 0%, ${themeColors.surfaceBottom} 100%)`,
@@ -31,9 +35,7 @@ export default function StoreButton({ icon, label, name, onClick }) {
         >
           {label}
         </Typography>
-        <Typography sx={{ fontSize: "1rem", fontWeight: 700 }}>
-          {name}
-        </Typography>
+        <Typography sx={{ fontSize: "1rem", fontWeight: 700 }}>{name}</Typography>
       </Box>
     </Button>
   );
