@@ -1,35 +1,28 @@
-import React from "react";
 import { Box, Typography, Container } from "@mui/material";
 import AppleIcon from "@mui/icons-material/Apple";
-import themeColors from "../theme/theme.js";
-import StepAnim from "./StepAnim";
-import GooglePlayIcon from "./GooglePlayIcon";
-import StoreButton from "./StoreButton";
-import GetStartedButton from "./GetStartedButton";
+import { motion } from "motion/react";
+import themeColors from "../../theme/theme.js";
+import StepAnim from "../ui/StepAnim";
+import GooglePlayIcon from "../ui/GooglePlayIcon";
+import StoreButton from "../ui/StoreButton";
+import GetStartedButton from "../ui/GetStartedButton";
+// import OrDivider from "../ui/OrDivider";
 
+// Position of each blinking dot. "delay" is in seconds.
 const glowingDots = [
-  { top: "16%", left: "19%", delay: "0s" },
-  { top: "24%", left: "68%", delay: "1.1s" },
-  { top: "32%", left: "50%", delay: "2.2s" },
-  { top: "63%", left: "66%", delay: "0.7s" },
-  { top: "77%", left: "37%", delay: "1.7s" },
+  { top: "16%", left: "19%", delay: 0 },
+  { top: "24%", left: "68%", delay: 1.1 },
+  { top: "32%", left: "50%", delay: 2.2 },
+  { top: "63%", left: "66%", delay: 0.7 },
+  { top: "77%", left: "37%", delay: 1.7 },
 ];
 
 export default function HeroSection() {
   return (
     <Box
       component="section"
+      id="home"
       sx={{
-        "@keyframes dotBlink": {
-          "0%, 100%": {
-            opacity: 0.25,
-            transform: "scale(0.85)",
-          },
-          "50%": {
-            opacity: 0.95,
-            transform: "scale(1.18)",
-          },
-        },
         position: "relative",
         overflow: "hidden",
         bgcolor: themeColors.bg,
@@ -37,11 +30,13 @@ export default function HeroSection() {
         pt: { xs: 8.5, md: 11 },
         pb: { xs: 9, md: 11 },
         textAlign: "center",
+        // Faint grid lines in the background
         backgroundImage: `
           linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
           linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)
         `,
         backgroundSize: "52px 52px",
+        // Dark fade around the edges
         "&::before": {
           content: '""',
           position: "absolute",
@@ -52,9 +47,17 @@ export default function HeroSection() {
         },
       }}
     >
-      {glowingDots.map((dot, index) => (
+      {glowingDots.map((dot) => (
         <Box
-          key={index}
+          key={`${dot.top}-${dot.left}`}
+          component={motion.div}
+          animate={{ opacity: [0.25, 0.95, 0.25], scale: [0.85, 1.18, 0.85] }}
+          transition={{
+            duration: 3.2,
+            ease: "easeInOut",
+            repeat: Infinity,
+            delay: dot.delay,
+          }}
           sx={{
             position: "absolute",
             top: dot.top,
@@ -64,7 +67,6 @@ export default function HeroSection() {
             borderRadius: "50%",
             bgcolor: "rgba(255, 255, 255, 0.82)",
             boxShadow: "0 0 10px 3px rgba(255, 255, 255, 0.36)",
-            animation: `dotBlink 3.2s ease-in-out ${dot.delay} infinite`,
             pointerEvents: "none",
             zIndex: 0,
           }}
@@ -81,6 +83,7 @@ export default function HeroSection() {
           alignItems: "center",
         }}
       >
+        {/* Tagline */}
         <StepAnim delay={100}>
           <Typography
             sx={{
@@ -96,6 +99,7 @@ export default function HeroSection() {
           </Typography>
         </StepAnim>
 
+        {/* Headline */}
         <StepAnim delay={250}>
           <Typography
             component="h1"
@@ -129,6 +133,7 @@ export default function HeroSection() {
           </Typography>
         </StepAnim>
 
+        {/* Subtitle */}
         <StepAnim delay={400}>
           <Typography
             sx={{
@@ -146,6 +151,7 @@ export default function HeroSection() {
           </Typography>
         </StepAnim>
 
+        {/* App Store and Google Play buttons */}
         <StepAnim delay={550}>
           <Box
             sx={{
@@ -170,6 +176,7 @@ export default function HeroSection() {
           </Box>
         </StepAnim>
 
+        {/* Web option */}
         <StepAnim delay={700}>
           <Box
             sx={{
@@ -189,13 +196,7 @@ export default function HeroSection() {
                 gap: 2,
               }}
             >
-              <Box
-                sx={{
-                  flex: 1,
-                  height: "1px",
-                  bgcolor: "rgba(255,255,255,0.12)",
-                }}
-              />
+              <Box sx={{ flex: 1, height: "1px", bgcolor: "rgba(255,255,255,0.12)" }} />
               <Typography
                 sx={{
                   fontSize: "0.66rem",
@@ -207,15 +208,8 @@ export default function HeroSection() {
               >
                 OR CONTINUE VIA WEB
               </Typography>
-              <Box
-                sx={{
-                  flex: 1,
-                  height: "1px",
-                  bgcolor: "rgba(255,255,255,0.12)",
-                }}
-              />
+              <Box sx={{ flex: 1, height: "1px", bgcolor: "rgba(255,255,255,0.12)" }} />
             </Box>
-
             <GetStartedButton />
           </Box>
         </StepAnim>

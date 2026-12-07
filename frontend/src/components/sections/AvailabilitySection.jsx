@@ -1,53 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { Box, Container, Typography } from '@mui/material';
-import LaptopMockup from './LaptopMockup';
-import demoVideo from '../assets/videoSection.mp4';
+import LaptopMockup from '../ui/LaptopMockup';
+import demoVideo from "../../assets/videoSection.mp4";
 
 function AvailabilitySection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const element = sectionRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Reveal once and stop watching so scrolling back up won't re-trigger it.
-          observer.unobserve(element);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     // Semantic <section> keeps this block self-contained when merged with other sections.
     <Box
-      ref={sectionRef}
       component="section"
-      sx={{
-        bgcolor: '#000000',
-        color: '#ffffff',
-        py: { xs: 6, sm: 8, md: 10 },
-      }}
+      sx={{ bgcolor: '#000000', color: '#ffffff', py: { xs: 6, sm: 8, md: 10 } }}
     >
+      {/* motion.div fades and slides this container in once, when 15% of it is visible. */}
       <Container
+        component={motion.div}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
         maxWidth="lg"
-        sx={{
-          opacity: isVisible ? 1 : 0,
-          transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
-          transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
-          '@media (prefers-reduced-motion: reduce)': {
-            transition: 'none',
-            transform: 'none',
-          },
-        }}
       >
         <Typography
           variant="h2"
