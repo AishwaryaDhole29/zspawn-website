@@ -1,9 +1,9 @@
 import { Box } from "@mui/material";
 import Navbar from "./components/layout/Navbar";
 import HeroSection from "./components/sections/HeroSection";
-import AvailabilitySection from './components/sections/AvailabilitySection'
+import AvailabilitySection from "./components/sections/AvailabilitySection";
 import FeaturesSection from "./components/sections/FeaturesSection";
-
+import AboutSection from "./components/sections/AboutSection";
 
 export default function App() {
   return (
@@ -12,6 +12,7 @@ export default function App() {
       <HeroSection />
       <AvailabilitySection />
       <FeaturesSection />
+      <AboutSection />
     </Box>
   );
 }
