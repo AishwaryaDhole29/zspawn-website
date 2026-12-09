@@ -11,9 +11,10 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 
 const navItems = ["Home", "About Us", "Features", "Testimonials", "Contact"];
+const noWrap = { whiteSpace: "nowrap", flexShrink: 0, verticalAlign: "middle" };
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <Box
@@ -25,8 +26,6 @@ export default function Navbar() {
         width: "100%",
         zIndex: 1100,
         bgcolor: "#050505",
-        color: "#ffffff",
-        borderBottom: "1px solid rgba(255,255,255,0.08)",
       }}
     >
       <Container
@@ -36,15 +35,16 @@ export default function Navbar() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 2,
         }}
       >
-        {/* Logo */}
         <Typography
           component="a"
           href="#home"
           sx={{
+            ...noWrap,
             fontWeight: 600,
-            fontSize: "1.5rem",
+            fontSize: "1.45rem",
             letterSpacing: "-0.02em",
             textDecoration: "none",
             display: "inline-flex",
@@ -61,28 +61,25 @@ export default function Navbar() {
           >
             zs
           </Box>
-
           <Box component="span" sx={{ color: "#ffffff" }}>
             pawn
           </Box>
         </Typography>
 
-        {/* Desktop Menu */}
-        <Stack
-          direction="row"
-          spacing={3.5}
-          alignItems="center"
-          sx={{ display: { xs: "none", md: "flex" } }}
-        >
+        <Box sx={{ display: { xs: "none", md: "block" }, ...noWrap }}>
           {navItems.map((item) => (
             <Typography
               key={item}
               component="a"
               href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
               sx={{
-                color: "rgba(255,255,255,0.72)",
+                ...noWrap,
+                display: "inline-block",
+                color: "rgba(255,255,255,0.68)",
                 textDecoration: "none",
-                fontSize: "0.9rem",
+                fontSize: "0.875rem",
+                lineHeight: 1.2,
+                mr: { md: 3, lg: 4 },
                 "&:hover": { color: "#ffffff" },
               }}
             >
@@ -91,49 +88,43 @@ export default function Navbar() {
           ))}
 
           <Button
+            disableElevation
             sx={{
+              ...noWrap,
+              display: "inline-block",
+              minWidth: "auto",
               bgcolor: "#ffffff",
               color: "#050505",
               fontWeight: 600,
-              fontSize: "0.85rem",
+              fontSize: "0.875rem",
+              lineHeight: 1.2,
               textTransform: "none",
               borderRadius: "8px",
-              px: 2.2,
-              py: 0.7,
-              "&:hover": { bgcolor: "#e5e5e5" },
+              px: 2.1,
+              py: 0.85,
+              "&:hover": { bgcolor: "#e8e8e8" },
             }}
           >
             Sign In
           </Button>
-        </Stack>
+        </Box>
 
-        {/* Mobile Menu Button */}
         <IconButton
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-          sx={{
-            display: { xs: "inline-flex", md: "none" },
-            color: "#ffffff",
-          }}
+          onClick={() => setOpen((p) => !p)}
+          sx={{ display: { xs: "inline-flex", md: "none" }, color: "#ffffff" }}
         >
-          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          {open ? <CloseIcon /> : <MenuIcon />}
         </IconButton>
       </Container>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
+      {open && (
         <Stack
           spacing={2}
           sx={{
             display: { xs: "flex", md: "none" },
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            right: 0,
             p: 3,
             bgcolor: "#050505",
-            borderBottom: "1px solid rgba(255,255,255,0.08)",
+            borderTop: "1px solid rgba(255,255,255,0.08)",
           }}
         >
           {navItems.map((item) => (
@@ -141,24 +132,31 @@ export default function Navbar() {
               key={item}
               component="a"
               href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => setOpen(false)}
               sx={{
+                ...noWrap,
                 color: "rgba(255,255,255,0.8)",
                 textDecoration: "none",
+                fontSize: "0.9rem",
               }}
             >
               {item}
             </Typography>
           ))}
-
           <Button
+            disableElevation
             sx={{
+              ...noWrap,
               alignSelf: "flex-start",
               bgcolor: "#ffffff",
               color: "#050505",
               fontWeight: 600,
+              fontSize: "0.875rem",
+              lineHeight: 1.2,
               textTransform: "none",
-              "&:hover": { bgcolor: "#e5e5e5" },
+              borderRadius: "8px",
+              px: 2.1,
+              py: 0.85,
             }}
           >
             Sign In

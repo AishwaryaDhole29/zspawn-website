@@ -1,24 +1,32 @@
-import React from "react";
 import { Box, Typography } from "@mui/material";
+import { motion } from "motion/react";
 import themeColors from "../../theme/theme.js";
 
-export default function AboutCard({ number, title, description }) {
+const cardSx = {
+  p: { xs: 2.2, md: 2.6 },
+  borderRadius: "14px",
+  bgcolor: "#121212",
+  border: "1px solid rgba(255, 255, 255, 0.07)",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "flex-start",
+  transition: "border-color 0.25s ease",
+  "&:hover": { borderColor: "rgba(232, 168, 140, 0.3)" },
+};
+
+export default function AboutCard({ number, title, description, index = 0 }) {
   return (
     <Box
-      sx={{
-        p: { xs: 2.2, md: 2.6 },
-        borderRadius: "14px",
-        bgcolor: "#121212",
-        border: "1px solid rgba(255, 255, 255, 0.07)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        transition: "border-color 0.25s ease, transform 0.25s ease",
-        "&:hover": {
-          borderColor: "rgba(232, 168, 140, 0.3)",
-          transform: "translateY(-3px)",
-        },
+      component={motion.div}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.6, delay: index * 0.12 },
       }}
+      whileHover={{ y: -3, transition: { duration: 0.25 } }}
+      viewport={{ once: true, amount: "some" }}
+      sx={cardSx}
     >
       <Typography
         sx={{
@@ -31,7 +39,6 @@ export default function AboutCard({ number, title, description }) {
       >
         {number}
       </Typography>
-
       <Typography
         component="h3"
         sx={{
@@ -44,13 +51,8 @@ export default function AboutCard({ number, title, description }) {
       >
         {title}
       </Typography>
-
       <Typography
-        sx={{
-          fontSize: "0.84rem",
-          color: "#969696",
-          lineHeight: 1.5,
-        }}
+        sx={{ fontSize: "0.84rem", color: "#969696", lineHeight: 1.5 }}
       >
         {description}
       </Typography>
